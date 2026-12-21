@@ -17,7 +17,7 @@ jobs:
           pip install gdown
           mkdir -p www assets
           gdown "1l_9JZSta8fyd42nKxmlfzyb_rP6nsndB" -O www/index.html
-          cp *.png assets/icon.png
+          find . -maxdepth 1 -name "*.png" -exec cp {} assets/icon.png \;
           npm install
           npx cap init "Love Birds" "com.manojpandey.lovebirds" --web-dir=www
           npx cap add android
